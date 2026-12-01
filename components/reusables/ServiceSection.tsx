@@ -87,6 +87,38 @@ const services = [
     breakdown:
       "Your website is often the first impression people have of your brand—make it count. We build custom, high-performing websites that not only look great but also functionseamlessly. Every site is designed with user experience in mind, ensuring easynavigation, fast load times, and a mobile-friendly layout. Whether you need a sleekportfolio, a conversion-focused sales page, or a full-scale e-commerce store, we bringyour vision to life with strategy and creativity",
   },
+  {
+    title: "AI Voice & Lead Capture",
+    description:
+      "Generating leads is only half the battle, converting them before they call your competitor is what drives growth. We build custom AI voice and lead-capture systems that answer calls, qualify prospects, and book appointments around the clock.",
+    image: image1, // TODO: replace with a dedicated AI Voice image
+    features: [
+      "24/7 AI Call Handling",
+      "Instant Speed-to-Lead",
+      "Custom Call Scripts",
+      "Calendar & CRM Sync",
+      "Automated SMS Follow-Ups",
+      "Call Audits & Optimization",
+    ],
+    breakdown:
+      "A missed call is a missed sale. We deploy human-like, localized AI agents trained on your business so every inquiry is answered in seconds and turned into a booked appointment, even while you sleep.",
+  },
+  {
+    title: "Software & Mobile App Development",
+    description:
+      "Off-the-shelf tools only take a growing business so far. We design and engineer custom web applications, mobile apps, and internal software built around your exact workflows to help you scale without friction.",
+    image: image2, // TODO: replace with a dedicated Software/App image
+    features: [
+      "iOS & Android Apps",
+      "Custom Web Applications",
+      "UI/UX Product Design",
+      "API & System Integrations",
+      "MVP & SaaS Builds",
+      "Maintenance & Scaling",
+    ],
+    breakdown:
+      "Great software turns complex operations into effortless user experiences. From initial wireframes to App Store launch and post-launch support, we build fast, secure products tailored to your users and business goals.",
+  },
 ];
 
 const ServicesSection = () => {
