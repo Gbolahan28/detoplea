@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+  repository_dispatch:
+    types: [wordpress_blog_updated]
+
+  workflow_dispatch:
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -32,24 +37,25 @@ jobs:
 
       
 
+
       - name: Create .htaccess
         run: |
           cat > out/.htaccess << 'EOF'
           DirectoryIndex index.html
-          
+
+          ErrorDocument 404 /404.html
+
           RewriteEngine On
-          RewriteBase /
-          
-          # Don't rewrite files or directories
-          RewriteCond %{REQUEST_FILENAME} !-f
-          RewriteCond %{REQUEST_FILENAME} !-d
-          
-          # Don't rewrite _next folder (static assets)
-          RewriteCond %{REQUEST_URI} !^/_next/
-          
-          # Rewrite everything else to index.html
-          RewriteRule ^ index.html [L]
+
+          # Allow existing files and directories
+          RewriteCond %{REQUEST_FILENAME} -f [OR]
+          RewriteCond %{REQUEST_FILENAME} -d
+          RewriteRule ^ - [L]
+
+          # Return a real 404 for missing pages
+          RewriteRule ^ - [R=404,L]
           EOF
+
 
       - name: Verify output
         run: ls -la out/

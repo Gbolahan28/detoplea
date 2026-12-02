@@ -1,143 +1,146 @@
-import { blogPosts } from "@/data/blogData";
+const API_BASE = "https://detopleamarketing.com/wp-blog/wp-json/wp/v2";
 
 export interface WPPost {
   id: number;
   slug: string;
   date: string;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  content: { rendered: string };
+  modified: string;
+  status: string;
+  link: string;
+  title: {
+    rendered: string;
+  };
+  excerpt: {
+    rendered: string;
+  };
+  content: {
+    rendered: string;
+  };
   featured_media: string | null;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_WP_API_BASE;
+interface WPApiPost extends Omit<WPPost, "featured_media"> {
+  featured_media: number;
+  _embedded?: {
+    "wp:featuredmedia"?: Array<{
+      source_url?: string;
+    }>;
+  };
+}
 
-const fetchWithTimeout = async (
-  url: string,
-  options: RequestInit = {},
-  timeout = 5000
-) => {
+interface GetPostsParams {
+  per_page?: number;
+  page?: number;
+  search?: string;
+}
+
+async function fetchWordPress<T>(url: string): Promise<T> {
   const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeout);
+
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, 15000);
+
   try {
     const response = await fetch(url, {
-      ...options,
       signal: controller.signal,
+      headers: {
+        Accept: "application/json",
+      },
     });
-    clearTimeout(id);
+
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      throw new Error(
+        `WordPress API error: ${response.status} ${response.statusText}`,
+      );
     }
-    return await response.json();
-  } catch (error) {
-    console.warn("Fetch failed:", error);
-    throw error;
-  }
-};
 
-// Helper function to get featured image URL
-const getFeaturedImageUrl = async (mediaId: number): Promise<string | null> => {
-  if (!mediaId || !API_BASE) return null;
-  try {
-    const media = await fetchWithTimeout(`${API_BASE}/media/${mediaId}`);
-    return media.source_url || null;
-  } catch {
-    return null;
+    return (await response.json()) as T;
+  } finally {
+    clearTimeout(timeoutId);
   }
-};
+}
 
-export const getPosts = async ({
+// Convert WordPress API responses into a consistent format.
+function formatPost(post: WPApiPost): WPPost {
+  return {
+    ...post,
+    featured_media:
+      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null,
+  };
+}
+
+// Retrieve published WordPress articles.
+export async function getPosts({
   per_page = 10,
   page = 1,
   search = "",
-}): Promise<WPPost[]> => {
-  if (!API_BASE) {
-    console.warn("NEXT_PUBLIC_WP_API_BASE is missing. Falling back to static data.");
-    return blogPosts.map((post) => ({
-      id: post.id,
-      slug: post.slug || "fallback-slug",
-      date: post.date,
-      title: { rendered: post.title },
-      excerpt: { rendered: post.content.introduction || "" },
-      content: {
-        rendered: post.content.sections
-          .map((section) => section.content)
-          .join("\n"),
-      },
-      featured_media: post.image || null,
-    })) as WPPost[]; // Fallback
+}: GetPostsParams = {}): Promise<WPPost[]> {
+  const params = new URLSearchParams({
+    per_page: String(Math.min(Math.max(per_page, 1), 100)),
+    page: String(Math.max(page, 1)),
+    status: "publish",
+    orderby: "date",
+    order: "desc",
+    _embed: "1",
+  });
+
+  if (search.trim()) {
+    params.set("search", search.trim());
   }
 
-  try {
-    const url = `${API_BASE}/posts?per_page=${per_page}&page=${page}&search=${encodeURIComponent(
-      search
-    )}`;
-    const posts = await fetchWithTimeout(url);
+  const url = `${API_BASE}/posts?${params.toString()}`;
 
-    // Fetch featured image URLs for each post
-    const postsWithImages = await Promise.all(
-      posts.map(async (post: any) => {
-        const featuredImageUrl = await getFeaturedImageUrl(post.featured_media);
-        return {
-          ...post,
-          featured_media: featuredImageUrl || post.featured_media,
-        };
-      })
-    );
+  const posts = await fetchWordPress<WPApiPost[]>(url);
 
-    return postsWithImages;
-  } catch {
-    return blogPosts.map((post) => ({
-      id: post.id,
-      slug: post.slug || "fallback-slug",
-      date: post.date,
-      title: { rendered: post.title },
-      excerpt: { rendered: post.content.introduction || "" },
-      content: {
-        rendered: post.content.sections
-          .map((section) => section.content)
-          .join("\n"),
-      },
-      featured_media: post.image || null,
-    })) as WPPost[]; // Fallback
-  }
-};
+  return posts.map(formatPost);
+}
 
-export const getPost = async (slug: string): Promise<WPPost> => {
-  if (!API_BASE) {
-    console.warn("NEXT_PUBLIC_WP_API_BASE is missing. Falling back to static data.");
-    return (blogPosts.find((post) => post.slug === slug) || {
-      id: 0,
-      slug: "fallback-slug",
-      date: "",
-      title: { rendered: "Fallback Title" },
-      excerpt: { rendered: "Fallback Excerpt" },
-      content: { rendered: "Fallback Content" },
-      featured_media: null,
-    }) as WPPost; // Fallback
+// Retrieve one published article using its WordPress slug.
+export async function getPost(slug: string): Promise<WPPost> {
+  if (!slug?.trim()) {
+    throw new Error("A valid blog post slug is required.");
   }
 
-  try {
-    const url = `${API_BASE}/posts?slug=${slug}`;
-    const posts = await fetchWithTimeout(url);
-    const post = posts[0];
+  const params = new URLSearchParams({
+    slug: slug.trim(),
+    status: "publish",
+    _embed: "1",
+  });
 
-    // Fetch featured image URL
-    const featuredImageUrl = await getFeaturedImageUrl(post.featured_media);
+  const url = `${API_BASE}/posts?${params.toString()}`;
 
-    return {
-      ...post,
-      featured_media: featuredImageUrl || post.featured_media,
-    };
-  } catch {
-    return (blogPosts.find((post) => post.slug === slug) || {
-      id: 0,
-      slug: "fallback-slug",
-      date: "",
-      title: { rendered: "Fallback Title" },
-      excerpt: { rendered: "Fallback Excerpt" },
-      content: { rendered: "Fallback Content" },
-      featured_media: null,
-    }) as WPPost; // Fallback
+  const posts = await fetchWordPress<WPApiPost[]>(url);
+
+  if (!posts.length) {
+    throw new Error(`Blog post not found: ${slug}`);
   }
-};
+
+  return formatPost(posts[0]);
+}
+
+
+
+// Retrieve ALL published posts, including posts beyond the first 100.
+export async function getAllPosts(): Promise<WPPost[]> {
+  const allPosts: WPPost[] = [];
+  let page = 1;
+  const per_page = 100;
+
+  while (true) {
+    const posts = await getPosts({
+      per_page,
+      page,
+    });
+
+    allPosts.push(...posts);
+
+    if (posts.length < per_page) {
+      break;
+    }
+
+    page++;
+  }
+
+  return allPosts;
+}
