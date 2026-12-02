@@ -23,6 +23,8 @@ export default function Contact() {
     "Social Media Management",
     "E-mail Marketing",
     "Web design and development",
+    "AI Voice & Lead Capture",
+    "Software & Mobile App Development",
   ];
 
   const baseBudgets = [500, 1500, 3000, 5000, 10000, 100000];

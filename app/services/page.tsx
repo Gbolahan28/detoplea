@@ -66,9 +66,9 @@ export default function Services() {
           </span>
         </p>
         <p className="w-full md:w-1/2 sm:text-lg md:text-xl">
-          We&apos;re not your standard agency. We craft unique, tailored campaigns
-          for every brand—blending strategic content, community engagement,
-          and creative storytelling to drive real results.
+          We&apos;re not your standard agency. We craft unique, tailored
+          campaigns for every brand—blending strategic content, community
+          engagement, and creative storytelling to drive real results.
         </p>
       </div>
 
@@ -93,6 +93,12 @@ export default function Services() {
               </span>
               <span className="font-thin text-sm md:text-lg pl-2 md:pl-5">
                 WEB DESIGN AND DEVELOPMENT
+              </span>
+              <span className="font-thin text-sm md:text-lg pl-2 md:pl-5">
+                AI VOICE & LEAD CAPTURE
+              </span>
+              <span className="font-thin text-sm md:text-lg pl-2 md:pl-5">
+                SOFTWARE & MOBILE APP DEVELOPMENT
               </span>
             </span>
           ))}
@@ -125,11 +131,11 @@ export default function Services() {
               2. CONTACT US
             </h4>
             <p className="text-sm md:text-base">
-              Fill out our &quot;Hire Us&quot; form to get started. We&apos;re passionate
-              about helping businesses succeed, but we only take on projects
-              where we know we can deliver real results. Once you reach out,
-              our team will review your inquiry and get back to you within 24
-              hours to schedule a Discovery Call.
+              Fill out our &quot;Hire Us&quot; form to get started. We&apos;re
+              passionate about helping businesses succeed, but we only take on
+              projects where we know we can deliver real results. Once you reach
+              out, our team will review your inquiry and get back to you within
+              24 hours to schedule a Discovery Call.
             </p>
           </div>
           <div className="border border-black rounded-xl w-full lg:w-1/3 h-auto md:h-[800px] lg:h-[700px]  p-4 md:p-5 pt-8 md:pt-8 mt-4 bg-[#F2F2F2] flex flex-col gap-3 md:gap-5">
@@ -137,11 +143,11 @@ export default function Services() {
               3. DISCOVERY CALL & CUSTOM STRATEGY
             </h4>
             <p className="text-sm md:text-base">
-              During our Discovery Call, we&apos;ll dive into your goals and needs.
-              Afterward, we&apos;ll craft a custom proposal with tailored solutions
-              for your business. Once the contract is signed and the first
-              invoice is paid, we kick off your onboarding process—and get to
-              work on growing your brand!
+              During our Discovery Call, we&apos;ll dive into your goals and
+              needs. Afterward, we&apos;ll craft a custom proposal with tailored
+              solutions for your business. Once the contract is signed and the
+              first invoice is paid, we kick off your onboarding process—and get
+              to work on growing your brand!
             </p>
           </div>
         </div>
@@ -156,10 +162,7 @@ export default function Services() {
           Frequently Asked Questions
         </h3>
         {faqs.map((faq, index) => (
-          <div
-            key={index}
-            className="flex flex-col px-4 md:px-60 py-3 md:py-5"
-          >
+          <div key={index} className="flex flex-col px-4 md:px-60 py-3 md:py-5">
             <div
               className="uppercase justify-between flex text-md md:text-2xl font-semibold cursor-pointer"
               onClick={() => toggleFaq(index)}

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { motion, AnimatePresence } from "framer-motion";
-const image = "/images/faq.png";
+const image = "/images/home1.png";
 import { MyFillButton } from "../reusables/Button";
 
 interface Service {
@@ -39,6 +39,16 @@ const services: Service[] = [
     title: "CONSULTATION",
     description:
       "Providing expert advice to help you navigate your business challenges and opportunities.",
+  },
+  {
+    title: "AI VOICE & LEAD CAPTURE",
+    description:
+      "Implementing AI-driven voice solutions and lead capture strategies to enhance customer interaction.",
+  },
+  {
+    title: "SOFTWARE & MOBILE APP DEVELOPMENT",
+    description:
+      "Developing custom software and mobile applications tailored to your business needs.",
   },
 ];
 

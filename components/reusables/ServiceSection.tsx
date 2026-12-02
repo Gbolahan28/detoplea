@@ -4,6 +4,7 @@ const image2 = "/images/imageew.png";
 const image3 = "/images/image 9.png";
 const image4 = "/images/image 10.png";
 const image6 = "/images/imaged.png";
+const image7 = "/images/app1.png";
 import { ServiceCard } from "../home/ServiceCard";
 
 const services = [
@@ -107,7 +108,7 @@ const services = [
     title: "Software & Mobile App Development",
     description:
       "Off-the-shelf tools only take a growing business so far. We design and engineer custom web applications, mobile apps, and internal software built around your exact workflows to help you scale without friction.",
-    image: image2, // TODO: replace with a dedicated Software/App image
+    image: image7, 
     features: [
       "iOS & Android Apps",
       "Custom Web Applications",
