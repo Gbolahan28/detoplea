@@ -5,6 +5,7 @@ const image3 = "/images/image 9.png";
 const image4 = "/images/image 10.png";
 const image6 = "/images/imaged.png";
 const image7 = "/images/app1.png";
+const image8 = "/images/ai.jpeg";
 import { ServiceCard } from "../home/ServiceCard";
 
 const services = [
@@ -92,7 +93,7 @@ const services = [
     title: "AI Voice & Lead Capture",
     description:
       "Generating leads is only half the battle, converting them before they call your competitor is what drives growth. We build custom AI voice and lead-capture systems that answer calls, qualify prospects, and book appointments around the clock.",
-    image: image1, // TODO: replace with a dedicated AI Voice image
+    image: image8, 
     features: [
       "24/7 AI Call Handling",
       "Instant Speed-to-Lead",
