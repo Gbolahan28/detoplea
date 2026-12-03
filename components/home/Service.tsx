@@ -43,12 +43,12 @@ const services: Service[] = [
   {
     title: "AI VOICE & LEAD CAPTURE",
     description:
-      "Implementing AI-driven voice solutions and lead capture strategies to enhance customer interaction.",
+      "Deploying 24/7 AI receptionists and instant lead-capture agents to answer calls, qualify inquiries, and book appointments automatically.",
   },
   {
     title: "SOFTWARE & MOBILE APP DEVELOPMENT",
     description:
-      "Developing custom software and mobile applications tailored to your business needs.",
+      "Designing and building custom ios, Android and web applications engineered for seamless user experiences and scalable business growth.",
   },
 ];
 

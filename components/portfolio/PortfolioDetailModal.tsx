@@ -11,6 +11,8 @@ interface PortfolioDetailModalProps {
     description: string;
     imageMod1?: string;
     imageMod2?: string;
+    gallery?: string[];
+    deliverables?: string[];
     subtitle?: string;
     duration?: string;
     highlights?: string;
@@ -106,6 +108,21 @@ const PortfolioDetailModal: React.FC<PortfolioDetailModalProps> = ({
               </div>
             )}
 
+            {data.deliverables && data.deliverables.length > 0 && (
+              <div className="mb-4 mt-4">
+                <h4 className="text-xl uppercase font-semibold text-gray-700 mb-2">
+                  Deliverables
+                </h4>
+                <ul className="list-disc pl-5">
+                  {data.deliverables.map((item, index) => (
+                    <li key={index} className="text-gray-600 mb-2 text-xs">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {data.imageMod2 && (
               <div className="mb-6 mt-4 sm:mt-10">
                 <Image
@@ -154,6 +171,27 @@ const PortfolioDetailModal: React.FC<PortfolioDetailModalProps> = ({
                 </h4>
 
                 <p className="text-gray-600 mb-2 text-xs">{data.approach}</p>
+              </div>
+            )}
+
+            {data.gallery && data.gallery.length > 0 && (
+              <div className="mt-8">
+                <h4 className="text-xl uppercase font-semibold text-gray-700 mb-4">
+                  Project Gallery
+                </h4>
+                <div className="flex flex-col gap-4">
+                  {data.gallery.map((src, index) => (
+                    <Image
+                      key={index}
+                      src={src}
+                      alt={`${data.company} project image ${index + 1}`}
+                      width={1200}
+                      height={800}
+                      className="w-full h-auto object-contain"
+                      sizes="(min-width: 768px) 800px, 100vw"
+                    />
+                  ))}
+                </div>
               </div>
             )}
           </div>

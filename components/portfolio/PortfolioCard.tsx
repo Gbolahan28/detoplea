@@ -12,6 +12,8 @@ interface PortfolioCardProps {
   description: string;
   imageMod1?: string;
   imageMod2?: string;
+  gallery?: string[];
+  deliverables?: string[];
   subtitle?: string;
   duration?: string;
   highlights?: string;
@@ -30,6 +32,8 @@ export const PortfolioCard = ({
   description,
   imageMod1,
   imageMod2,
+  gallery,
+  deliverables,
   subtitle,
   duration,
   highlights,
@@ -107,6 +111,8 @@ export const PortfolioCard = ({
           description,
           imageMod1,
           imageMod2,
+          gallery,
+          deliverables,
           subtitle,
           duration,
           highlights,

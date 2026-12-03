@@ -215,6 +215,8 @@ export const portfolioItems = [
       "/images/drum6.png",
       "/images/drum7.png",
       "/images/drum8.png",
+      "/images/drum10.png",
+      "/images/drum11.png"
     ],
     height: "600px",
     description:
@@ -304,6 +306,8 @@ export const portfolioItems = [
       "/images/pitch7.png",
       "/images/pitch8.png",
       "/images/pitch9.png",
+      "/images/pitch10.png",
+      "/images/pitch11.png"
     ],
     height: "600px",
     description:
